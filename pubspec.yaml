@@ -63,3 +63,13 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
+
+  fonts:
+    - family: SofiaPro
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-VF.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-VF.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-VF.ttf
+          weight: 700
