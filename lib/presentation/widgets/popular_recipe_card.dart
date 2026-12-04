@@ -53,11 +53,11 @@ class PopularRecipeCard extends StatelessWidget {
                 children: [
                   Text(recipe.title, style: AppTextStyles.bodyBold, maxLines: 2, overflow: .ellipsis),
                   Row(
+                    spacing: 4,
                     children: [
-                      Text('${recipe.kcal} Kcal', style: AppTextStyles.smallRegular.copyWith(color: AppColors.secondary)),
-                      const Spacer(),
+                      Flexible(child: Text('${recipe.kcal} Kcal', style: AppTextStyles.smallRegular.copyWith(color: AppColors.secondary), overflow: .ellipsis)),
                       SvgPicture.asset(AssetRes.icTime, colorFilter: .mode(AppColors.grey2, .srcIn)),
-                      Text(' ${recipe.minutes} Min', style: AppTextStyles.smallRegular),
+                      Text('${recipe.minutes} Min', style: AppTextStyles.smallRegular),
                     ],
                   ),
                 ],
