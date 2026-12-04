@@ -18,7 +18,7 @@ class CategoryChipList extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: .horizontal,
         itemCount: categories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: NumberConstant.itemSpacing),
+        separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.itemSpacing),
         itemBuilder: (ctx, i) {
           final selected = i == selectedIndex;
           return GestureDetector(
