@@ -1,0 +1,12 @@
+import 'package:flutter/material.dart';
+
+class RecipeDetailScreen extends StatelessWidget {
+  final String recipeId;
+
+  const RecipeDetailScreen({super.key, required this.recipeId});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text('Recipe $recipeId')));
+  }
+}
