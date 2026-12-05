@@ -12,7 +12,7 @@ class RecipeDetailProvider extends ChangeNotifier {
 
   RecipeDetailProvider(String recipeId) {
     recipe = AppData.recipeById(recipeId) ?? AppData.tacoSaladDetail;
-    ingredients = List.from(recipe.ingredients);
+    ingredients = List.from(AppData.defaultIngredients);
     isFavorite = recipe.isFavorite;
   }
 

@@ -6,6 +6,7 @@ import 'package:food_recipe_app_ui/core/app_colors.dart';
 import 'package:food_recipe_app_ui/core/app_data.dart';
 import 'package:food_recipe_app_ui/core/app_textstyles.dart';
 import 'package:food_recipe_app_ui/core/asset_res.dart';
+import 'package:food_recipe_app_ui/core/models/ingredient_model.dart';
 import 'package:food_recipe_app_ui/presentation/providers/recipe_detail_provider.dart';
 import 'package:food_recipe_app_ui/presentation/widgets/compact_recipe_card.dart';
 import 'package:food_recipe_app_ui/presentation/widgets/primary_button.dart';
@@ -208,43 +209,60 @@ class _RecipeDetailView extends StatelessWidget {
 
   List<Widget> _buildIngredients(RecipeDetailProvider provider, BuildContext context) {
     return [
-      Row(
+      Column(
+        spacing: 12,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(StringConst.ingredients, style: AppTextStyles.sectionTitle),
-                Text('${provider.ingredients.length} ${StringConst.itemSuffix}', style: AppTextStyles.bodyRegular.copyWith(color: AppColors.grey1)),
-              ],
-            ),
-          ),
-          Text(StringConst.addAllToCart, style: AppTextStyles.seeAll),
-        ],
-      ),
-      ...List.generate(provider.ingredients.length, (i) {
-        final item = provider.ingredients[i];
-        return Container(
-          decoration: BoxDecoration(color: AppColors.white, borderRadius: .circular(NumberConstant.cardRadius), border: .all(color: AppColors.grey4)),
-          padding: .all(16),
-          child: Row(
-            spacing: 12,
+          Row(
+            crossAxisAlignment: .start,
             children: [
-              ClipRRect(borderRadius: .circular(8), child: Image.asset(item.image, width: 48, height: 48, fit: .cover)),
-              Expanded(child: Text(item.name, style: AppTextStyles.bodyLargeBold)),
-              Row(
-                spacing: 6,
-                children: [
-                  GestureDetector(onTap: () => context.read<RecipeDetailProvider>().decrement(i), child: SvgPicture.asset(AssetRes.icMinus, colorFilter: .mode(AppColors.dark, .srcIn))),
-                  Text('${item.quantity}', style: AppTextStyles.bodyMedium),
-                  GestureDetector(onTap: () => context.read<RecipeDetailProvider>().increment(i), child: SvgPicture.asset(AssetRes.icPlus, colorFilter: .mode(AppColors.dark, .srcIn))),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  spacing: 4,
+                  children: [
+                    Text(StringConst.ingredients, style: AppTextStyles.sectionTitle),
+                    Text('${provider.ingredients.length} ${StringConst.itemSuffix}', style: AppTextStyles.bodyRegular.copyWith(color: AppColors.greySoft)),
+                  ],
+                ),
               ),
+              Text(StringConst.addAllToCart, style: AppTextStyles.seeAll),
             ],
           ),
-        );
-      }),
+          ...List.generate(provider.ingredients.length, (i) => _buildIngredientItem(provider.ingredients[i], i, context)),
+        ],
+      ),
     ];
+  }
+
+  Widget _buildIngredientItem(IngredientModel item, int index, BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: .circular(NumberConstant.cardRadius),
+        boxShadow: [BoxShadow(color: AppColors.cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+      ),
+      padding: .all(16),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(color: AppColors.grey4, borderRadius: .circular(8)),
+            alignment: .center,
+            child: Image.asset(item.image, width: 32, height: 32, fit: .contain),
+          ),
+          Expanded(child: Padding(padding: .symmetric(horizontal: 16), child: Text(item.name, style: AppTextStyles.bodyLargeBold))),
+          Row(
+            spacing: 6,
+            children: [
+              GestureDetector(onTap: () => context.read<RecipeDetailProvider>().decrement(index), child: SvgPicture.asset(AssetRes.icMinus)),
+              Text('${item.quantity}', style: AppTextStyles.bodyMedium),
+              GestureDetector(onTap: () => context.read<RecipeDetailProvider>().increment(index), child: SvgPicture.asset(AssetRes.icPlus)),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   List<Widget> _buildInstructions(List<String> instructions) {

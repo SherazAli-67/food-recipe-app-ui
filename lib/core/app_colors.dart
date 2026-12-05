@@ -6,6 +6,7 @@ class AppColors {
   static const accent2 = Color(0xFFC6E3E5);
   static const dark = Color(0xFF0A2533);
   static const grey1 = Color(0xFF48525F);
+  static const greySoft = Color(0xFF748189);
   static const grey2 = Color(0xFF97A2B0);
   static const grey3 = Color(0xFFCCD4DE);
   static const grey4 = Color(0xFFE6EBF2);

@@ -55,6 +55,14 @@ class AppData {
     RecipeModel(id: 'r15', title: 'Sandwich with strawberry jam', image: AssetRes.recipeStrawberry, minutes: 8, kcal: 170, creator: creators[1], isFavorite: true),
   ];
 
+  static final defaultIngredients = [
+    IngredientModel(id: 'i1', name: 'Tortilla Chips', image: AssetRes.ingTortilla, quantity: 2),
+    IngredientModel(id: 'i2', name: 'Avocado', image: AssetRes.ingAvocado, quantity: 1),
+    IngredientModel(id: 'i3', name: 'Red Cabbage', image: AssetRes.ingCabbage, quantity: 9),
+    IngredientModel(id: 'i4', name: 'Peanuts', image: AssetRes.ingPeanuts, quantity: 1),
+    IngredientModel(id: 'i5', name: 'Red Onions', image: AssetRes.ingOnions, quantity: 1),
+  ];
+
   static final tacoSaladDetail = RecipeModel(
     id: 'r2',
     title: 'Healthy Taco Salad',
@@ -65,13 +73,7 @@ class AppData {
     categoryId: 'cat2',
     description: 'This Healthy Taco Salad is the universal delight of taco night',
     nutrition: NutritionModel(carbs: '65g', proteins: '27g', fats: '91g', calories: '120'),
-    ingredients: [
-      IngredientModel(id: 'i1', name: 'Tortilla Chips', image: AssetRes.ingTortilla, quantity: 2),
-      IngredientModel(id: 'i2', name: 'Avocado', image: AssetRes.ingAvocado, quantity: 1),
-      IngredientModel(id: 'i3', name: 'Red Cabbage', image: AssetRes.ingCabbage, quantity: 9),
-      IngredientModel(id: 'i4', name: 'Peanuts', image: AssetRes.ingPeanuts, quantity: 1),
-      IngredientModel(id: 'i5', name: 'Red Onions', image: AssetRes.ingOnions, quantity: 1),
-    ],
+    ingredients: defaultIngredients,
     instructions: [
       'Wash and chop all vegetables into bite-sized pieces.',
       'Toss cabbage, onions, and avocado in a large bowl.',
