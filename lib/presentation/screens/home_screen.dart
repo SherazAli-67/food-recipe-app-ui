@@ -33,20 +33,18 @@ class _HomeView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Padding(
-          padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 0),
-          child: Column(
-            spacing: NumberConstant.sectionSpacing,
-            children: [
-              _buildHeader(),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: .only(bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    spacing: NumberConstant.sectionSpacing,
-                    children: [
-                      Column(
+        child: Column(
+          spacing: NumberConstant.sectionSpacing,
+          children: [
+            _buildHeader(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: .only(bottom: 16),
+                child: Column(
+                  crossAxisAlignment: .start,
+                  // spacing: NumberConstant.sectionSpacing,
+                  children: [
+                    _buildPaddedWidget(child: Column(
                         crossAxisAlignment: .start,
                         spacing: NumberConstant.itemSpacing,
                         children: [
@@ -64,15 +62,18 @@ class _HomeView extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
-                      Column(
-                        spacing: NumberConstant.itemSpacing,
-                        children: [
-                          SectionHeader(title: StringConst.category),
-                          CategoryChipList(categories: AppData.categories, selectedIndex: provider.selectedCategoryIndex, onSelected: (i) => context.read<HomeProvider>().selectCategory(i)),
-                        ],
-                      ),
-                      Column(
+                      ),),
+                    Column(
+                      spacing: NumberConstant.itemSpacing,
+                      children: [
+                        _buildPaddedWidget(child: SectionHeader(title: StringConst.category),),
+                        Padding(
+                          padding: const .only(left: NumberConstant.horizontalPadding, bottom: 16),
+                          child: CategoryChipList(categories: AppData.categories, selectedIndex: provider.selectedCategoryIndex, onSelected: (i) => context.read<HomeProvider>().selectCategory(i)),
+                        ),
+                      ],
+                    ),
+                    _buildPaddedWidget(child: Column(
                         spacing: NumberConstant.itemSpacing,
                         children: [
                           SectionHeader(title: StringConst.popularRecipes),
@@ -89,39 +90,47 @@ class _HomeView extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
-                    ],
-                  ),
+                      ),),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
   Widget _buildHeader() {
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: .start,
-            spacing: 4,
-            children: [
-              Row(
-                spacing: 4,
-                children: [
-                  SvgPicture.asset(AssetRes.icSun, colorFilter: .mode(AppColors.secondary, .srcIn)),
-                  Text(StringConst.goodMorning, style: AppTextStyles.greeting),
-                ],
-              ),
-              Text(AppData.userProfile.name, style: AppTextStyles.heading3),
-            ],
+    return _buildPaddedWidget(
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .start,
+              spacing: 4,
+              children: [
+                Row(
+                  spacing: 4,
+                  children: [
+                    SvgPicture.asset(AssetRes.icSun, colorFilter: .mode(AppColors.secondary, .srcIn)),
+                    Text(StringConst.goodMorning, style: AppTextStyles.greeting),
+                  ],
+                ),
+                Text(AppData.userProfile.name, style: AppTextStyles.heading3),
+              ],
+            ),
           ),
-        ),
-        Padding(padding: .all(8), child: SvgPicture.asset(AssetRes.icCart, colorFilter: .mode(AppColors.dark, .srcIn))),
-      ],
+          Padding(padding: .all(8), child: SvgPicture.asset(AssetRes.icCart, colorFilter: .mode(AppColors.dark, .srcIn))),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaddedWidget({required Widget child}){
+    return Padding(
+      padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 0),
+      child: child,
     );
   }
 }

@@ -36,7 +36,7 @@ class AppBottomNavBar extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
+          /*Positioned(
             bottom: NumberConstant.bottomNavHeight - 28,
             child: GestureDetector(
               onTap: () {},
@@ -46,7 +46,7 @@ class AppBottomNavBar extends StatelessWidget {
                 child: SvgPicture.asset(AssetRes.icFabChef),
               ),
             ),
-          ),
+          ),*/
         ],
       ),
     );

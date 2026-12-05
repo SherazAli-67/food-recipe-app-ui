@@ -11,7 +11,12 @@ class MainShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: AppBottomNavBar(currentIndex: navigationShell.currentIndex, onTap: (i) => navigationShell.goBranch(i, initialLocation: i == navigationShell.currentIndex)),
+      // floatingActionButton: FloatingActionButton(onPressed: (){}),
+      bottomNavigationBar: AppBottomNavBar(
+          currentIndex: navigationShell.currentIndex,
+          onTap: (i) =>
+              navigationShell.goBranch(
+                  i, initialLocation: i == navigationShell.currentIndex)),
     );
   }
 }

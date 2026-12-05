@@ -22,6 +22,7 @@ class AssetRes {
   static const icFabChef = '${_svgsPath}ic_fab_chef.svg';
   static const bottomNavBg = '${_svgsPath}bottom_nav_bg.svg';
   static const icSun = '${_svgsPath}ic_sun.svg';
+  static const featuredBannerBg = '${_svgsPath}featured_banner_card.svg';
   static const icArrowLeft = '${_svgsPath}ic_arrow_left.svg';
   static const icArrowRight = '${_svgsPath}ic_arrow_right.svg';
   static const icArrowRightSm = '${_svgsPath}ic_arrow_right_sm.svg';
@@ -34,6 +35,7 @@ class AssetRes {
 
   static const featuredNoodles = '${_imagesPath}featured_noodles.png';
   static const recipeTacoSalad = '${_imagesPath}recipe_taco_salad.png';
+  static const popularRecipeTaco = '${_imagesPath}popular_recipe_taco.png';
   static const recipePancakes = '${_imagesPath}recipe_pancakes.png';
   static const recipeDetailHero = '${_imagesPath}recipe_detail_hero.png';
   static const recipeChicken = '${_imagesPath}recipe_chicken.png';

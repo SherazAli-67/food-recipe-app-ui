@@ -30,7 +30,7 @@ class AppData {
   ];
 
   static final popularRecipes = [
-    RecipeModel(id: 'r2', title: 'Healthy Taco Salad with fresh vegetable', image: AssetRes.recipeTacoSalad, minutes: 20, kcal: 120, creator: creators[3], categoryId: 'cat2', isFavorite: true),
+    RecipeModel(id: 'r2', title: 'Healthy Taco Salad with fresh vegetable', image: AssetRes.popularRecipeTaco, minutes: 20, kcal: 120, creator: creators[3], categoryId: 'cat2', isFavorite: true),
     RecipeModel(id: 'r3', title: 'Japanese-style Pancakes Recipe', image: AssetRes.recipePancakes, minutes: 20, kcal: 64, creator: creators[1], categoryId: 'cat1'),
   ];
 

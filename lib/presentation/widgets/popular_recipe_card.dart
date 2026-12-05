@@ -21,9 +21,10 @@ class PopularRecipeCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: .circular(NumberConstant.cardRadius),
-          border: .all(color: AppColors.cardBorder),
-          boxShadow: [BoxShadow(color: AppColors.cardShadow, blurRadius: 16, offset: Offset(0, 2))],
+          border: .all(color: AppColors.grey1.withValues(alpha: 0.1)),
+          // boxShadow: [BoxShadow(color: AppColors.cardShadow, blurRadius: 16, offset: Offset(0, 2))],
         ),
+        padding: .all(16),
         child: Column(
           crossAxisAlignment: .start,
           spacing: 8,
@@ -31,7 +32,7 @@ class PopularRecipeCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: .vertical(top: .circular(NumberConstant.cardRadius)),
+                  borderRadius: .circular(NumberConstant.cardRadius),
                   child: Image.asset(recipe.image, height: 140, width: NumberConstant.popularCardWidth, fit: .cover),
                 ),
                 Positioned(
@@ -45,23 +46,14 @@ class PopularRecipeCard extends StatelessWidget {
                 ),
               ],
             ),
-            Padding(
-              padding: .fromLTRB(12, 0, 12, 12),
-              child: Column(
-                crossAxisAlignment: .start,
-                spacing: 8,
-                children: [
-                  Text(recipe.title, style: AppTextStyles.bodyBold, maxLines: 2, overflow: .ellipsis),
-                  Row(
-                    spacing: 4,
-                    children: [
-                      Flexible(child: Text('${recipe.kcal} Kcal', style: AppTextStyles.smallRegular.copyWith(color: AppColors.secondary), overflow: .ellipsis)),
-                      SvgPicture.asset(AssetRes.icTime, colorFilter: .mode(AppColors.grey2, .srcIn)),
-                      Text('${recipe.minutes} Min', style: AppTextStyles.smallRegular),
-                    ],
-                  ),
-                ],
-              ),
+            Text(recipe.title, style: AppTextStyles.bodyBold, maxLines: 2, overflow: .ellipsis),
+            Row(
+              spacing: 4,
+              children: [
+                Flexible(child: Text('${recipe.kcal} Kcal', style: AppTextStyles.smallRegular.copyWith(color: AppColors.secondary), overflow: .ellipsis)),
+                SvgPicture.asset(AssetRes.icTime, colorFilter: .mode(AppColors.grey2, .srcIn)),
+                Text('${recipe.minutes} Min', style: AppTextStyles.smallRegular),
+              ],
             ),
           ],
         ),
