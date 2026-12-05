@@ -26,6 +26,7 @@ class CategoryChipList extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(color: selected ? AppColors.secondary : AppColors.chipBg, borderRadius: .circular(NumberConstant.chipRadius)),
               padding: .symmetric(horizontal: 24, vertical: 9),
+              //
               child: Text(categories[i].name, style: AppTextStyles.bodyRegular.copyWith(color: selected ? AppColors.white : AppColors.dark)),
             ),
           );

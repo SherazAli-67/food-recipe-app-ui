@@ -42,12 +42,12 @@ class _HomeView extends StatelessWidget {
                 padding: .only(bottom: 16),
                 child: Column(
                   crossAxisAlignment: .start,
-                  // spacing: NumberConstant.sectionSpacing,
                   children: [
                     _buildPaddedWidget(child: Column(
                         crossAxisAlignment: .start,
                         spacing: NumberConstant.itemSpacing,
                         children: [
+                          //StringConst.featured
                           Text(StringConst.featured, style: AppTextStyles.sectionTitle),
                           SizedBox(
                             height: NumberConstant.featuredCardHeight,
@@ -113,10 +113,13 @@ class _HomeView extends StatelessWidget {
                 Row(
                   spacing: 4,
                   children: [
-                    SvgPicture.asset(AssetRes.icSun, colorFilter: .mode(AppColors.secondary, .srcIn)),
+                    //icSun
+                    SvgPicture.asset(AssetRes.icSun),
+                    //goodMorning
                     Text(StringConst.goodMorning, style: AppTextStyles.greeting),
                   ],
                 ),
+                //AppData.userProfile.name
                 Text(AppData.userProfile.name, style: AppTextStyles.heading3),
               ],
             ),

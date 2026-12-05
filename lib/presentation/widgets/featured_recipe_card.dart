@@ -23,6 +23,7 @@ class FeaturedRecipeCard extends StatelessWidget {
         clipBehavior: .antiAlias,
         child: Stack(
           children: [
+            //AssetRes.featuredBannerBg
             SvgPicture.asset(AssetRes.featuredBannerBg),
             Positioned(right: -20, top: 0, child: Image.asset(recipe.image, width: 160, height: 140, fit: .contain)),
             Padding(
@@ -32,13 +33,17 @@ class FeaturedRecipeCard extends StatelessWidget {
                 mainAxisAlignment: .end,
                 spacing: 12,
                 children: [
+                  //recipe.title
                   Text(recipe.title, style: AppTextStyles.bodyBold.copyWith(color: AppColors.white), maxLines: 3, overflow: .ellipsis),
                   Row(
                     spacing: 8,
                     children: [
                       CircleAvatar(radius: 10, backgroundImage: AssetImage(recipe.creator.image)),
+                      //recipe.creator.name
                       Expanded(child: Text(recipe.creator.name, style: AppTextStyles.smallRegular.copyWith(color: AppColors.white), overflow: .ellipsis)),
-                      SvgPicture.asset(AssetRes.icTimeLight, colorFilter: .mode(AppColors.black, .srcIn)),
+                      //icTimeLight,
+                      SvgPicture.asset(AssetRes.icTimeLight),
+                      //
                       Text('${recipe.minutes} Min', style: AppTextStyles.smallRegular.copyWith(color: AppColors.white)),
                     ],
                   ),

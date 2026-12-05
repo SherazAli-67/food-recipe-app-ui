@@ -4,6 +4,7 @@ class AssetRes {
 
   static const welcomePattern = '${_svgsPath}welcome_pattern.svg';
   static const welcomeIllustration = '${_svgsPath}welcome_illustration.svg';
+  static const welcomeBgImg = '${_imagesPath}welcome_bg.png';
 
   static const icCart = '${_svgsPath}ic_cart.svg';
   static const icHeart = '${_svgsPath}ic_heart.svg';

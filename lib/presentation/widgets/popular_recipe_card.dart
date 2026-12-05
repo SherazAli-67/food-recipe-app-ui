@@ -22,7 +22,6 @@ class PopularRecipeCard extends StatelessWidget {
           color: AppColors.white,
           borderRadius: .circular(NumberConstant.cardRadius),
           border: .all(color: AppColors.grey1.withValues(alpha: 0.1)),
-          // boxShadow: [BoxShadow(color: AppColors.cardShadow, blurRadius: 16, offset: Offset(0, 2))],
         ),
         padding: .all(16),
         child: Column(

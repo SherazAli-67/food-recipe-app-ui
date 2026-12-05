@@ -20,4 +20,13 @@ class NumberConstant {
   static const fabSize = 56.0;
   static const searchFieldHeight = 54.0;
   static const detailHeroRatio = 0.35;
+
+  // Motion
+  static const motionFast = Duration(milliseconds: 220);
+  static const motionNormal = Duration(milliseconds: 280);
+  static const motionEntrance = Duration(milliseconds: 520);
+  static const staggerStep = Duration(milliseconds: 90);
+  static const entranceOffsetY = 20.0;
+  static const entranceBeginScale = 1.04;
+  static const pressScale = 0.96;
 }

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:food_recipe_app_ui/constants/number_constant.dart';
 import 'package:food_recipe_app_ui/presentation/screens/account_screen.dart';
 import 'package:food_recipe_app_ui/presentation/screens/home_screen.dart';
 import 'package:food_recipe_app_ui/presentation/screens/main_shell.dart';
@@ -7,12 +9,42 @@ import 'package:food_recipe_app_ui/presentation/screens/search_screen.dart';
 import 'package:food_recipe_app_ui/presentation/screens/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
 
+CustomTransitionPage<void> _fadeSlidePage({
+  required LocalKey key,
+  required Widget child,
+  Duration duration = NumberConstant.motionNormal,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    child: child,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      if (MediaQuery.disableAnimationsOf(context)) return child;
+      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
 GoRouter router = GoRouter(
-  initialLocation: NamedRoutes.home.routeName,
+  initialLocation: NamedRoutes.welcome.routeName,
   routes: [
-    GoRoute(path: NamedRoutes.welcome.routeName, builder: (ctx, state) => const WelcomeScreen()),
+    GoRoute(
+      path: NamedRoutes.welcome.routeName,
+      pageBuilder: (ctx, state) => _fadeSlidePage(key: state.pageKey, child: const WelcomeScreen()),
+    ),
     StatefulShellRoute.indexedStack(
-      builder: (ctx, state, navigationShell) => MainShell(navigationShell: navigationShell),
+      pageBuilder: (ctx, state, navigationShell) => _fadeSlidePage(
+        key: state.pageKey,
+        child: MainShell(navigationShell: navigationShell),
+      ),
       branches: [
         StatefulShellBranch(routes: [GoRoute(path: NamedRoutes.home.routeName, builder: (ctx, state) => const HomeScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: NamedRoutes.search.routeName, builder: (ctx, state) => const SearchScreen())]),
@@ -20,7 +52,10 @@ GoRouter router = GoRouter(
         StatefulShellBranch(routes: [GoRoute(path: NamedRoutes.account.routeName, builder: (ctx, state) => const AccountScreen())]),
       ],
     ),
-    GoRoute(path: '${NamedRoutes.recipeDetail.routeName}/:id', builder: (ctx, state) => RecipeDetailScreen(recipeId: state.pathParameters['id'] ?? '')),
+    GoRoute(
+      path: '${NamedRoutes.recipeDetail.routeName}/:id',
+      builder: (ctx, state) => RecipeDetailScreen(recipeId: state.pathParameters['id'] ?? ''),
+    ),
   ],
 );
 

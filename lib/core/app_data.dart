@@ -7,7 +7,7 @@ import 'package:food_recipe_app_ui/core/models/recipe_model.dart';
 import 'package:food_recipe_app_ui/core/models/user_profile_model.dart';
 
 class AppData {
-  static const userProfile = UserProfileModel(id: 'u1', name: 'Alena Sabyan', role: 'Recipe Developer', image: AssetRes.avatarAlena);
+  static const userProfile = UserProfileModel(id: 'u1', name: 'Sheraz Ali', role: 'Recipe Developer', image: AssetRes.avatarAlena);
 
   static const creators = [
     CreatorModel(id: 'c1', name: 'James Spader', image: AssetRes.avatarJames),
