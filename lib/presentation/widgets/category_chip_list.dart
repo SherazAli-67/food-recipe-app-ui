@@ -13,6 +13,8 @@ class CategoryChipList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final duration = reduceMotion ? Duration.zero : NumberConstant.motionFast;
     return SizedBox(
       height: 41,
       child: ListView.separated(
@@ -23,11 +25,20 @@ class CategoryChipList extends StatelessWidget {
           final selected = i == selectedIndex;
           return GestureDetector(
             onTap: () => onSelected(i),
-            child: Container(
-              decoration: BoxDecoration(color: selected ? AppColors.secondary : AppColors.chipBg, borderRadius: .circular(NumberConstant.chipRadius)),
+            child: AnimatedContainer(
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              decoration: BoxDecoration(
+                color: selected ? AppColors.secondary : AppColors.chipBg,
+                borderRadius: .circular(NumberConstant.chipRadius),
+              ),
               padding: .symmetric(horizontal: 24, vertical: 9),
-              //
-              child: Text(categories[i].name, style: AppTextStyles.bodyRegular.copyWith(color: selected ? AppColors.white : AppColors.dark)),
+              child: AnimatedDefaultTextStyle(
+                duration: duration,
+                curve: Curves.easeOutCubic,
+                style: AppTextStyles.bodyRegular.copyWith(color: selected ? AppColors.white : AppColors.dark),
+                child: Text(categories[i].name),
+              ),
             ),
           );
         },

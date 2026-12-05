@@ -11,6 +11,7 @@ import 'package:food_recipe_app_ui/presentation/widgets/category_chip_list.dart'
 import 'package:food_recipe_app_ui/presentation/widgets/featured_recipe_card.dart';
 import 'package:food_recipe_app_ui/presentation/widgets/popular_recipe_card.dart';
 import 'package:food_recipe_app_ui/presentation/widgets/section_header.dart';
+import 'package:food_recipe_app_ui/presentation/widgets/staggered_fade_slide.dart';
 import 'package:food_recipe_app_ui/routing/router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -36,61 +37,83 @@ class _HomeView extends StatelessWidget {
         child: Column(
           spacing: NumberConstant.sectionSpacing,
           children: [
-            _buildHeader(),
+            StaggeredFadeSlide(delay: Duration.zero, child: _buildHeader()),
             Expanded(
               child: SingleChildScrollView(
                 padding: .only(bottom: 16),
                 child: Column(
                   crossAxisAlignment: .start,
                   children: [
-                    _buildPaddedWidget(child: Column(
-                        crossAxisAlignment: .start,
-                        spacing: NumberConstant.itemSpacing,
-                        children: [
-                          //StringConst.featured
-                          Text(StringConst.featured, style: AppTextStyles.sectionTitle),
-                          SizedBox(
-                            height: NumberConstant.featuredCardHeight,
-                            child: ListView.separated(
-                              scrollDirection: .horizontal,
-                              itemCount: AppData.featuredRecipes.length,
-                              separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.cardGap),
-                              itemBuilder: (ctx, i) {
-                                final recipe = AppData.featuredRecipes[i];
-                                return FeaturedRecipeCard(recipe: recipe, onTap: () => context.push('${NamedRoutes.recipeDetail.routeName}/${recipe.id}'));
-                              },
+                    StaggeredFadeSlide(
+                      delay: NumberConstant.staggerStep,
+                      child: _buildPaddedWidget(
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          spacing: NumberConstant.itemSpacing,
+                          children: [
+                            Text(StringConst.featured, style: AppTextStyles.sectionTitle),
+                            SizedBox(
+                              height: NumberConstant.featuredCardHeight,
+                              child: ListView.separated(
+                                scrollDirection: .horizontal,
+                                itemCount: AppData.featuredRecipes.length,
+                                separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.cardGap),
+                                itemBuilder: (ctx, i) {
+                                  final recipe = AppData.featuredRecipes[i];
+                                  return FeaturedRecipeCard(
+                                    recipe: recipe,
+                                    onTap: () => context.push('${NamedRoutes.recipeDetail.routeName}/${recipe.id}'),
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-                        ],
-                      ),),
-                    Column(
-                      spacing: NumberConstant.itemSpacing,
-                      children: [
-                        _buildPaddedWidget(child: SectionHeader(title: StringConst.category),),
-                        Padding(
-                          padding: const .only(left: NumberConstant.horizontalPadding, bottom: 16),
-                          child: CategoryChipList(categories: AppData.categories, selectedIndex: provider.selectedCategoryIndex, onSelected: (i) => context.read<HomeProvider>().selectCategory(i)),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                    _buildPaddedWidget(child: Column(
+                    StaggeredFadeSlide(
+                      delay: NumberConstant.staggerStep * 2,
+                      child: Column(
                         spacing: NumberConstant.itemSpacing,
                         children: [
-                          SectionHeader(title: StringConst.popularRecipes),
-                          SizedBox(
-                            height: NumberConstant.popularCardHeight,
-                            child: ListView.separated(
-                              scrollDirection: .horizontal,
-                              itemCount: AppData.popularRecipes.length,
-                              separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.cardGap),
-                              itemBuilder: (ctx, i) {
-                                final recipe = AppData.popularRecipes[i];
-                                return PopularRecipeCard(recipe: recipe, onTap: () => context.push('${NamedRoutes.recipeDetail.routeName}/${recipe.id}'));
-                              },
+                          _buildPaddedWidget(child: SectionHeader(title: StringConst.category)),
+                          Padding(
+                            padding: const .only(left: NumberConstant.horizontalPadding, bottom: 16),
+                            child: CategoryChipList(
+                              categories: AppData.categories,
+                              selectedIndex: provider.selectedCategoryIndex,
+                              onSelected: (i) => context.read<HomeProvider>().selectCategory(i),
                             ),
                           ),
                         ],
-                      ),),
+                      ),
+                    ),
+                    StaggeredFadeSlide(
+                      delay: NumberConstant.staggerStep * 3,
+                      child: _buildPaddedWidget(
+                        child: Column(
+                          spacing: NumberConstant.itemSpacing,
+                          children: [
+                            SectionHeader(title: StringConst.popularRecipes),
+                            SizedBox(
+                              height: NumberConstant.popularCardHeight,
+                              child: ListView.separated(
+                                scrollDirection: .horizontal,
+                                itemCount: AppData.popularRecipes.length,
+                                separatorBuilder: (_, _) => const SizedBox(width: NumberConstant.cardGap),
+                                itemBuilder: (ctx, i) {
+                                  final recipe = AppData.popularRecipes[i];
+                                  return PopularRecipeCard(
+                                    recipe: recipe,
+                                    onTap: () => context.push('${NamedRoutes.recipeDetail.routeName}/${recipe.id}'),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -113,13 +136,10 @@ class _HomeView extends StatelessWidget {
                 Row(
                   spacing: 4,
                   children: [
-                    //icSun
                     SvgPicture.asset(AssetRes.icSun),
-                    //goodMorning
                     Text(StringConst.goodMorning, style: AppTextStyles.greeting),
                   ],
                 ),
-                //AppData.userProfile.name
                 Text(AppData.userProfile.name, style: AppTextStyles.heading3),
               ],
             ),
@@ -130,7 +150,7 @@ class _HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildPaddedWidget({required Widget child}){
+  Widget _buildPaddedWidget({required Widget child}) {
     return Padding(
       padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 0),
       child: child,

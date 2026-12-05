@@ -5,6 +5,7 @@ import 'package:food_recipe_app_ui/core/app_colors.dart';
 import 'package:food_recipe_app_ui/core/app_textstyles.dart';
 import 'package:food_recipe_app_ui/core/asset_res.dart';
 import 'package:food_recipe_app_ui/core/models/recipe_model.dart';
+import 'package:food_recipe_app_ui/presentation/widgets/pressable_scale.dart';
 
 class PopularRecipeCard extends StatelessWidget {
   final RecipeModel recipe;
@@ -14,7 +15,7 @@ class PopularRecipeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return PressableScale(
       onTap: onTap,
       child: Container(
         width: NumberConstant.popularCardWidth,
