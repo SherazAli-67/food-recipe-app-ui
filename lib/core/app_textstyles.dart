@@ -10,7 +10,7 @@ class AppTextStyles {
   static const bodyLargeBold = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 18, height: 1.1, color: AppColors.dark);
   static const bodyBold = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 16, height: 1.35, color: AppColors.dark);
   static const bodyMedium = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 16, height: 1.35, color: AppColors.dark);
-  static const bodyRegular = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 16, height: 1.45, color: AppColors.dark);
+  static const bodyRegular = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 14, height: 1.45, color: AppColors.dark);
   static const smallBold = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 14, height: 1.3, color: AppColors.secondary);
   static const smallRegular = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 14, height: 1.45, color: AppColors.grey2);
   static const seeAll = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 16, height: 1.35, color: AppColors.secondary);

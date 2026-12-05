@@ -46,11 +46,7 @@ class EditorChoiceCard extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              decoration: BoxDecoration(color: AppColors.primary, borderRadius: .circular(8)),
-              padding: .all(4),
-              child: SvgPicture.asset(AssetRes.icArrowRight, colorFilter: .mode(AppColors.white, .srcIn)),
-            ),
+            SvgPicture.asset(AssetRes.icArrowRight, ),
           ],
         ),
       ),
