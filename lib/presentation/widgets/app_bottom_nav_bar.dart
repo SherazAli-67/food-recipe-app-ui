@@ -12,42 +12,30 @@ class AppBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: NumberConstant.bottomNavHeight + 32,
-      child: Stack(
-        alignment: .bottomCenter,
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              height: NumberConstant.bottomNavHeight,
-              decoration: BoxDecoration(color: AppColors.white, boxShadow: [BoxShadow(color: AppColors.navShadow, blurRadius: 40, offset: Offset(0, -10))]),
-              child: Row(
-                mainAxisAlignment: .spaceAround,
-                children: [
-                  _buildNavItem(index: 0, icon: AssetRes.icHome, activeIcon: AssetRes.icHome),
-                  _buildNavItem(index: 1, icon: AssetRes.icSearch, activeIcon: AssetRes.icSearchActive),
-                  const SizedBox(width: NumberConstant.fabSize),
-                  _buildNavItem(index: 2, icon: AssetRes.icNotification, activeIcon: AssetRes.icNotification),
-                  _buildNavItem(index: 3, icon: AssetRes.icProfile, activeIcon: AssetRes.icProfileActive),
-                ],
-              ),
-            ),
-          ),
-          /*Positioned(
-            bottom: NumberConstant.bottomNavHeight - 28,
-            child: GestureDetector(
-              onTap: () {},
-              child: Container(
-                decoration: BoxDecoration(color: AppColors.primary, shape: .circle, boxShadow: [BoxShadow(color: AppColors.cardShadow, blurRadius: 16, offset: Offset(0, 4))]),
-                padding: .all(16),
-                child: SvgPicture.asset(AssetRes.icFabChef),
-              ),
-            ),
-          ),*/
-        ],
+    return  BottomAppBar(
+        color: Colors.white,
+        notchMargin: 8.0,
+        shape: AutomaticNotchedShape(
+          RoundedRectangleBorder(borderRadius: .circular(20), ),
+          StadiumBorder(side: BorderSide(),),
+        ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: Colors.transparent,
+            boxShadow: [
+              BoxShadow(color: AppColors.navShadow,
+                  blurRadius: 40,
+                  offset: Offset(0, -10))
+            ]),
+        child: Row(
+          mainAxisAlignment: .spaceAround,
+          children: [
+            _buildNavItem(index: 0, icon: AssetRes.icHome, activeIcon: AssetRes.icHome),
+            _buildNavItem(index: 1, icon: AssetRes.icSearch, activeIcon: AssetRes.icSearchActive),
+            const SizedBox(width: NumberConstant.fabSize),
+            _buildNavItem(index: 2, icon: AssetRes.icNotification, activeIcon: AssetRes.icNotification),
+            _buildNavItem(index: 3, icon: AssetRes.icProfile, activeIcon: AssetRes.icProfileActive),
+          ],
+        ),
       ),
     );
   }

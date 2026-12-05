@@ -35,7 +35,7 @@ class AccountScreen extends StatelessWidget {
               Expanded(
                 child: GridView.builder(
                   padding: .only(bottom: 16),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: NumberConstant.cardGap, mainAxisSpacing: NumberConstant.cardGap, childAspectRatio: 0.72),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: NumberConstant.cardGap, mainAxisSpacing: NumberConstant.cardGap, childAspectRatio: 0.9),
                   itemCount: AppData.favoriteRecipes.length,
                   itemBuilder: (ctx, i) {
                     final recipe = AppData.favoriteRecipes[i];
